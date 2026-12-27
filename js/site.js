@@ -3,7 +3,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const still=matchMedia('(prefers-reduced-motion: reduce)');
 const jd=d=>{const [y,m,n]=d.slice(0,10).split('-');return `${y}年${+m}月${+n}日`};
-const PAGES=[['home','トップ',''],['works','実績',''],['originals','自主制作','気になるシアター'],['service','できること',''],['ai','AI STUDIO','AI社員と、着がえ'],['play','あそぶ','スイッチャー'],['about','代表あいさつ','会社のこと'],['contact','相談する','']];
+const PAGES=[['home','トップ',''],['works','実績',''],['originals','自主制作','気になるシアター、空想映写室'],['service','できること',''],['ai','AI STUDIO','AI社員と、着がえ'],['play','あそぶ','スイッチャー'],['about','代表あいさつ','会社のこと'],['contact','相談する','']];
 const PEOPLE={
  hikari:{n:'朝倉ひかり',r:'AI社員・案内と企画',i:'img/hikari.jpg',s:'ひ',t:'落ち着いた語り口で、お話を企画の形に整えます。商品説明やナレーションが得意です。'},
  aoi:{n:'青葉あおい',r:'AI社員・体験と表現',i:'img/aoi.jpg',s:'あ',t:'まず自分が動いてみる、元気な20歳のキャラクター。旅やスポーツの表現が得意です。'},
@@ -13,7 +13,7 @@ const STOPS=[
  {h:'想いのある場所へ、カメラが行きます。',p:'1PICTURESは、高知県南国市の映像制作会社です。お話を聞くところから、企画、撮影、編集、納品までお手伝いします。',b:[['contact','相談する','red'],['works','実績を見る','ghost']],k:'entrance',v:1,x:'88%',c:'案内役の朝倉ひかり（AI社員）'},
  {h:'まだ、言葉になっていなくて大丈夫。',p:'誰に、何を伝えたいのか。質問に答えながら、一緒に見つけます。',b:[['contact','質問に答えてみる','red']],k:'lounge',v:1,x:'45%',c:'打ち合わせの席（仮想オフィス）'},
  {h:'撮る、つなぐ、届ける。',p:'企業PR、CM、番組、イベントの記録。4Kの編集から放送局への搬入まで、使う場所に合わせて仕上げます。',b:[['service','できることを見る','navyb']],k:'studio',v:1,x:'52%',c:'スタジオ（仮想オフィス）'},
- {h:'自分たちの物語も、作っています。',p:'世の中の「気になる」を、ひとつの物語に。企画から公開まで自社で手がける「気になるシアター」です。',b:[['originals','作品を見る','ghost']],k:'theater',x:'100%',c:'気になるシアターの作品より'},
+ {h:'自分たちの物語も、作っています。',p:'世の中の「気になる」を物語にする「気になるシアター」と、オリジナルアニメの「空想映写室」。企画から公開まで自社で手がけています。',b:[['originals','作品を見る','ghost']],k:'theater',x:'100%',c:'気になるシアターの作品より'},
  {h:'AI社員が、待っています。',p:'季節も、服も、場所も自由に。AIキャラクターの映像で、商品やサービスの魅力を伝えます。',b:[['ai','AI STUDIOへ','navyb']],k:'sakura',v:1,x:'62%',c:'青葉あおい（AI社員）'},
  {h:'番組を、作ってみませんか。',p:'放送の現場で使う「スイッチャー」を、サイトの中で遊べるようにしました。24の場面で、あなたの番組が作れます。',b:[['play','スイッチャーで遊ぶ','navyb']],k:'dance',v:1,x:'52%',c:'AIで作った映像のひとつ'}];
 const BANK=[
@@ -125,6 +125,7 @@ $('#menuOpen').onclick=()=>$('#menu').showModal();$('#menuClose').onclick=()=>$(
 show(true);
 
 /* ---- データ ---- */
+$$('[data-jump]').forEach(b=>b.onclick=()=>{const t=$('#'+b.dataset.jump);t.scrollIntoView({block:'start',behavior:still.matches?'instant':'smooth'});(t.matches('h2')?t:t.querySelector('h2')).focus({preventScroll:true})});
 const get=f=>fetch(`data/${f}.json`).then(r=>{if(!r.ok)throw Error(f);return r.json()});
 Promise.all(['episodes','theater-extra','works','diary'].map(get)).then(([ep,ex,works,diary])=>{
  $$('[data-works]').forEach(e=>e.innerHTML=works.map(w=>`<article><h3><small>${esc(w.kind)}</small>${esc(w.title)}</h3><p>${esc(w.purpose)}</p></article>`).join(''));
