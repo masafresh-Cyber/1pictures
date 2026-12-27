@@ -68,17 +68,30 @@ const paint=()=>{$('#pgmT').textContent=pgm[1];$$('#srcs button').forEach(b=>{co
 const air=(s,f)=>{const m=$('#pgm'),n=live(s,s[1]+'（AIで作った映像）'),tile=$(`#srcs [data-k="${s[0]}"] video`),id=++want;
  if(anim){anim.finish();anim=null}[...m.children].forEach(o=>{if(o.style.visibility==='hidden')o.remove()});
  n.style.visibility='hidden';m.append(n);
- const start=()=>{if(id!==want||!n.isConnected||n.style.visibility!=='hidden')return;n.style.visibility='';const old=[...m.children].filter(o=>o!==n),w=m.clientWidth,h=m.clientHeight;
+ const start=()=>{if(id!==want||!n.isConnected||n.style.visibility!=='hidden')return;n.style.visibility='';sound(f);const old=[...m.children].filter(o=>o!==n),w=m.clientWidth,h=m.clientHeight;
   const K={mix:[{opacity:0},{opacity:1}],wipe:[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],pin:[{clipPath:pinAt(.01,w,h)},{clipPath:pinAt(w/480,w,h),offset:.4},{clipPath:pinAt(w/480,w,h),offset:.52},{clipPath:pinAt(w/115,w,h)}]}[f];
   const done=()=>old.forEach(o=>o.remove());if(!K||still.matches)return done();
   const a=anim=n.animate(K,{duration:f==='pin'?900:650,easing:'ease-in-out'});a.onfinish=()=>{done();if(anim===a)anim=null}};
  if(n.play){if(tile&&tile.currentTime)n.currentTime=tile.currentTime;n.addEventListener('playing',start,{once:true});roll(n);setTimeout(start,350)}else start()};
+/* 音：はじめは必ず切。スイッチを入れたときだけ、放送中の画の音を流す */
+const SND='drum koto dance runway sakura ocean piano solar lantern shrine yukata festival earth contact'.split(' ');
+let ac=null,sndOn=false,voice=null,sndId=0;const bufs={};
+const hush=t=>{if(!voice)return;const v=voice,n=ac.currentTime;voice=null;v.g.gain.cancelScheduledValues(n);v.g.gain.setValueAtTime(v.g.gain.value,n);v.g.gain.linearRampToValueAtTime(0,n+t);v.s.stop(n+t+.05)};
+const sound=f=>{const id=++sndId,k=pgm[0],has=SND.includes(k),t=f==='cut'?.06:.6;$('#sndT').textContent=sndOn&&!has?'この画には音がありません':'';
+ if(!ac)return;if(!sndOn||!has||$('#v-play').hidden)return hush(sndOn?t:.15);
+ bufs[k]=bufs[k]||fetch(`sound/${k}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b));
+ bufs[k].then(b=>{if(id!==sndId)return;hush(t);
+  const v=[...$$('#pgm video')].pop(),s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;if(v&&v.duration)s.loopEnd=Math.min(b.duration,v.duration);
+  g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(1,ac.currentTime+t);s.connect(g).connect(ac.destination);s.start(0,v?v.currentTime%b.duration:0);voice={s,g,k}
+ }).catch(()=>{bufs[k]=null;if(id===sndId){hush(.15);$('#sndT').textContent='音を読み込めませんでした'}})};
+$('#snd').onclick=()=>{sndOn=!sndOn;if(sndOn){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}$('#snd').setAttribute('aria-checked',sndOn);sound('cut')};
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 const drawCuts=on=>{$('#cuts').innerHTML=Array.from({length:8},(_,i)=>cuts[i]?`<img src="live/${cuts[i].s[0]}.jpg" alt="${i+1}番目：${cuts[i].s[1]}" class="${on===i?'on':''}">`:'<i></i>').join('');$('#replay').disabled=cuts.length<2;$('#replay').textContent=run?'止める':'続けて見る'};
 const stopRun=()=>{clearTimeout(run);run=0;drawCuts()};
 const take=s=>{if(!s||s[0]===pgm[0])return;if(run)stopRun();pgm=s;air(s,fx);cuts.push({s,f:fx});cuts=cuts.slice(-8);paint();drawCuts()};
 $('#fx').innerHTML=FX.map(f=>`<button type="button" data-k="${f[0]}"><b>${f[1]}</b><small>${f[2]}</small></button>`).join('');$('#fx').onclick=e=>{const b=e.target.closest('button');if(b){fx=b.dataset.k;paint()}};
 $('#srcs').onclick=e=>{const b=e.target.closest('button');if(b)take(BANK[bank][1].find(s=>s[0]===b.dataset.k))};
-const tiles=()=>{const on=!$('#v-play').hidden;$$('#srcs video,#pgm video').forEach(v=>on?roll(v):v.pause())};
+const tiles=()=>{const on=!$('#v-play').hidden;$$('#srcs video,#pgm video').forEach(v=>on?roll(v):v.pause());if(ac&&(!on||!voice))sound('cut')};
 const setBank=()=>{$('#srcs').replaceChildren(...BANK[bank][1].map((s,i)=>{const b=document.createElement('button');b.type='button';b.dataset.k=s[0];b.innerHTML=`<span><kbd>${i+1}</kbd>${s[1]}</span>`;b.prepend(live(s,''));return b}));paint();tiles()};
 let ready=0;const openPlay=()=>{if(!ready){ready=1;$('#pgm').append(live(pgm,pgm[1]+'（AIで作った映像）'));setBank()}tiles()};
 filters($('#banks'),BANK.map((b,i)=>[String(i),b[0]]),k=>{bank=+k;if(ready)setBank()});
