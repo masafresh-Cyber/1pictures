@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>スイッチャーで遊ぶ｜1PICTURES</title>
+<meta name="description" content="番組づくりの現場で使う「スイッチャー」を、サイトの中で遊べるようにしました。AIで作った24の場面を切り替えられます。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="1PICTURES">
+<meta property="og:title" content="スイッチャーで遊ぶ｜1PICTURES">
+<meta property="og:description" content="番組づくりの現場で使う「スイッチャー」を、サイトの中で遊べるようにしました。AIで作った24の場面を切り替えられます。">
+<meta property="og:image" content="https://masafresh-cyber.github.io/1pictures/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" media="print" onload="this.media='all';try{sessionStorage.f=1}catch(e){}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@800&text=1PICTURES&display=swap" media="print" onload="this.media='all';try{sessionStorage.f=1}catch(e){}">
+<script>try{if(sessionStorage.f)document.querySelectorAll('link[media=print]').forEach(l=>l.media='all')}catch(e){}</script>
+<link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><clipPath id="pin" clipPathUnits="objectBoundingBox"><path d="M.102 .606A.5 .3774 0 1 1 .898 .606L.54 .985Q.5 1.015 .46 .985Z"/></clipPath></svg>
+<a class="skip" id="skip" href="#main">本文へ進む</a>
+<header class="top">
+  <a class="logo" href="../" aria-label="1PICTURES トップへ"><img src="../img/mark.png" alt="" width="33" height="43"><b>1PICTURES</b></a>
+  <nav id="nav" aria-label="ページ"><a href="../works/">実績</a><a href="../originals/">自主制作</a><a href="../service/">できること</a><a href="../ai/">AI STUDIO</a><a href="../play/" aria-current="page">あそぶ</a><a href="../about/">代表あいさつ</a></nav>
+  <a class="btn red" href="../contact/">相談する</a>
+  <button class="menu" id="menuOpen" aria-haspopup="dialog">メニュー</button>
+</header>
+<dialog id="menu" aria-label="メニュー"><button class="btn ghost" id="menuClose">とじる</button><nav id="navM" aria-label="ページ"><a href="../">トップ</a><a href="../works/">実績</a><a href="../originals/">自主制作<small>気になるシアター、空想映写室</small></a><a href="../service/">できること</a><a href="../ai/">AI STUDIO<small>AI社員と、着がえ</small></a><a href="../play/" aria-current="page">あそぶ<small>スイッチャー</small></a><a href="../about/">代表あいさつ<small>会社のこと</small></a><a href="../faq/">よくある質問<small>費用、納期、修正のこと</small></a><a href="../contact/">相談する</a></nav></dialog>
+
+<main id="main" tabindex="-1">
+<section class="view" id="v-play">
+  <div class="console">
+    <div class="ptitle"><h1 tabindex="-1">スイッチャーで遊ぶ</h1><p>下の6つの映像は、いま同時に流れています。押すと、その画に切り替わります。</p></div>
+    <div class="mons"><figure class="pgm"><div class="mon" id="pgm"></div><figcaption><b>放送中</b><span id="pgmT" aria-live="polite"></span><small id="sndT"></small><button type="button" id="snd" role="switch" aria-checked="false"><i aria-hidden="true"></i>音を出す</button></figcaption></figure>
+      <div class="ctl"><h2>切り替え方</h2><div class="fx" id="fx" role="group" aria-label="切り替え方"></div></div></div>
+    <div class="srcs" id="srcs"></div>
+    <div class="banks" id="banks" role="group" aria-label="映像の種類"></div>
+    <div class="reel"><div class="head"><h2>切り替えた順番</h2><button class="btn ghost" id="replay" disabled>続けて見る</button></div><div class="cuts" id="cuts"></div></div>
+    <p class="fine">パソコンでは、数字キーの1〜6でも切り替えられます。スマホは、消音モードだと音が出ないことがあります。部屋と人物は、すべてAIで作った創作イメージです。</p>
+  </div>
+</section>
+</main>
+<footer><a class="logo" href="../" aria-label="1PICTURES トップへ"><img src="../img/mark.png" alt="" width="33" height="43"><b>1PICTURES</b></a><nav id="navF" aria-label="ページ（下）"><a href="../works/">実績</a><a href="../originals/">自主制作</a><a href="../service/">できること</a><a href="../ai/">AI STUDIO</a><a href="../play/">あそぶ</a><a href="../about/">代表あいさつ</a><a href="../faq/">よくある質問</a><a href="../contact/">相談する</a></nav><p class="fine">高知県南国市の映像制作会社、ワンピクチャーズです。仮想オフィスの部屋と、朝倉ひかり、青葉あおい、結城つむぎは、AIで作った創作イメージです。実際の制作実績とは分けて載せています。</p></footer>
+<a class="dock btn red" href="../contact/">相談する</a>
+<script src="../js/pages.js"></script>
+</body>
+</html>
